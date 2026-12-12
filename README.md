@@ -250,6 +250,7 @@ packages/reviewer     review scope, prompt contract, provider interface
 packages/terminal-ui  OpenTUI dashboard and terminal reporting
 skills/               the eight public mux-* agent workflows
 agent-config/         version-controlled Codex and Claude instruction files
+docs/                 optional engineering guides (see docs/README.md)
 scripts/              thin launchers, packaging, and release verification
 tests/                end-to-end npm installation test
 ```
@@ -275,6 +276,10 @@ This keeps the reviewer's identity stable across model providers and allows futu
 DevX Mux keeps portable orchestration and provider logic in TypeScript wherever possible so the same code can evolve across macOS, Linux, and Windows. Shell files are limited to thin compatibility entrypoints and adapters for inherently Unix-specific cmux or Rex socket behavior. New shared logic is not implemented twice in separate mux scripts.
 
 Iterative browser workflows retain both the exact surface or pane ref and its stable UUID. Their portable reminder only delays and prints that UUID; after each delay the agent re-resolves the current ref and reads the browser itself. The reminder never calls cmux, Rex, or a browser API and never classifies review completion.
+
+## Guides
+
+See [docs/README.md](docs/README.md) for optional workflows outside the CLI and skills. The [macOS APFS disk audit and safe cleanup](docs/macos-apfs-disk-audit-safe-cleanup.md) guide covers measuring real free space on APFS, deduplicating parallel checkouts, and reclaiming disk without breaking Google Drive File Provider sync or live databases.
 
 ## Development
 
